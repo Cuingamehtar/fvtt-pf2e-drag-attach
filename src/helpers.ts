@@ -8,14 +8,16 @@ import {
 type ItemBase = NonNullable<
     (WeaponPF2e | ArmorPF2e | ShieldPF2e)["system"]["baseItem"]
 >;
-type ItemTrait = NonNullable<
-    (
-        | WeaponPF2e
-        | ArmorPF2e
-        | ShieldPF2e
-        | EquipmentPF2e
-    )["system"]["traits"]["value"][0]
->;
+type ItemTrait =
+    | NonNullable<
+          (
+              | WeaponPF2e
+              | ArmorPF2e
+              | ShieldPF2e
+              | EquipmentPF2e
+          )["system"]["traits"]["value"][0]
+      >
+    | "area";
 
 type ItemCategory = NonNullable<(WeaponPF2e | ArmorPF2e)["system"]["category"]>;
 

@@ -59,12 +59,35 @@ export const usages: Record<string, PredicateStatement[]> = {
                 ],
             },
         ],
+    "installed-in-a-ranged-weapon": [weapon, ranged],
+    "installed-in-a-weapon": [weapon],
     "installed-in-a-weapon-sight": [weapon, ranged],
+    "installed-in-a-weapon-that-deals-acid-or-fire-damage": [
+        weapon,
+        { or: ["item:damage:type:acid", "item:damage:type:fire"] },
+    ],
+    "installed-in-a-weapon-that-deals-cold-damage": [
+        weapon,
+        "item:damage:type:cold",
+    ],
+    "installed-in-a-weapon-that-uses-a-battery": [weapon],
+    "installed-in-a-weapon-that-uses-projectiles": [weapon],
     "installed-in-a-weapon-with-the-kickback-trait": [
         weapon,
         "item:trait:kickback",
     ],
-    "installed-in-a-weapon": [weapon],
+    "installed-in-an-area-weapon": [weapon, trait("area")],
+    "installed-in-an-area-weapon-that-deals-acid-cold-fire-or-void-damage": [
+        weapon,
+        {
+            or: [
+                "item:damage:type:acid",
+                "item:damage:type:cold",
+                "item:damage:type:fire",
+                "item:damage:type:void",
+            ],
+        },
+    ],
     "installed-in-one-handed-weapon-grip": [weapon, hands(1)],
     "installed-in-ranged-weapon-without-a-loudener": [
         weapon,
@@ -83,6 +106,10 @@ export const usages: Record<string, PredicateStatement[]> = {
     ],
     "installed-in-armor-with-the-exposed-trait": [armor, trait("exposed")],
     "installed-in-armor": [armor],
+    "installed-in-light-or-medium-armor": [
+        armor,
+        { or: [itemCategory("light"), itemCategory("medium")] },
+    ],
     "affixed-or-held-in-one-hand": banner,
     "affixed-to-a-creature": never,
     "affixed-to-a-magical-staff": [trait("staff")],
@@ -149,6 +176,10 @@ export const usages: Record<string, PredicateStatement[]> = {
         melee,
         "item:damage:type:piercing",
         { not: trait("injection") },
+    ],
+    "applied-to-a-tech-item-of5-bulk-or-less": [
+        trait("tech"),
+        { or: ["item:bulk:light", { lte: ["item:bulk", 5] }] },
     ],
     "applied-to-any-item-of-light-or-negligible-bulk": [
         { or: ["item:bulk:light", "item:bulk:negligible"] },
@@ -256,7 +287,10 @@ export const usages: Record<string, PredicateStatement[]> = {
     "held-in-one-or-two-hands": never,
     "held-in-two-hands": never,
     implanted: never,
+    "installed-in-a-comm-unit": ["item:slug:comm-unit"],
     "installed-in-a-datapad": ["item:slug:datapad"],
+    "installed-in-atech-vehicle": never,
+    "installed-on-atech-lock": never,
     "mounted-on-a-tripod-or-bracket": [itemSlug("tripod")],
     other: always,
     "sewn-into-clothing": [{ or: [armor, equipment] }],
@@ -296,6 +330,7 @@ export const usages: Record<string, PredicateStatement[]> = {
     wornsaddle: never,
     wornsandles: never,
     wornshoes: never,
+    wornwhilesleeping: never,
     wornwrist: never,
     "worn-and-attached-to-two-weapons": [weapon],
     "worn-under-armor": [armor],
@@ -305,7 +340,7 @@ export const traits: Partial<Record<PhysicalItemTrait, PredicateStatement[]>> =
     {
         attached: always,
         "attached-to-crossbow-or-firearm": [
-            { or: [itemGroup("firearm"), itemBase("hand-crossbow")] },
+            { or: [itemGroup("firearm"), itemGroup("crossbow")] },
         ],
         "attached-to-shield": [shield],
     };

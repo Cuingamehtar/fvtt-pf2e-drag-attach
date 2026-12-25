@@ -3,6 +3,15 @@
         "drop": "<p>Drop here to attach</p>",
         "drop-unchecked": "<p>Drop here to attach</p><p>Usage is unchecked</p>",
         "no-drop": "<p>Can't attach</p><p>Usage is incompatible</p>",
-        "same-item": "<p>Can't attach</p><p>Same item</p>"
+        "same-item": "<p>Can't attach</p><p>Same item</p>",
+        "settings": {
+            "is-equipped": {
+                "name": "Is Equipped Override",
+                "hint": "Override the logic of when the attached item is considered equipped if it's parent item is equipped. Rule elements are ignored on non-equipped items. Default: only \"Installed...\" equipment; Equipment: all equipment; Any: any attached item.",
+                "default": "Default",
+                "equipment": "Equipment",
+                "any": "Any"
+            }
+        }
     }
 }

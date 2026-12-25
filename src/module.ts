@@ -6,6 +6,7 @@ import {
     PhysicalItemPF2e,
 } from "@7h3laughingman/pf2e-types";
 import { SpecialPredicates, traits, usages } from "./attachments-types";
+import { overrideIsEquipped } from "./equipped-override";
 
 Hooks.once("init", () => {
     const loc = (() => {
@@ -13,6 +14,9 @@ Hooks.once("init", () => {
         // @ts-expect-error "_loc shorthand isn't not present in v13"
         return game.i18n.format.bind(game.i18n);
     })();
+
+    // showNestedItems();
+    overrideIsEquipped();
 
     let currentlyDragging = false;
     Hooks.on("renderActorSheetPF2e", (sheet) => {

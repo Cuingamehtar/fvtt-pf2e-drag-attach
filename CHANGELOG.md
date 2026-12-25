@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.7] - 2026-12-25
+
+- Update predicates to support new usages
+- A new option to treat any attached equipment or any attached item as equipped if its parent item is equipped. This means the system will start checking their Rule Elements as well.
+
 ## [0.6] - 2026-09-06
 
 - Treat Bands of Force as if they were armor
